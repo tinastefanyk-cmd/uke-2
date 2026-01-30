@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+body {
+    background-color: #f6efe9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+    color: #222;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Абстрактные формы фона */
+body::before {
+    content: "";
+    position: absolute;
+    top: -140px;
+    right: -160px;
+    width: 420px;
+    height: 420px;
+    background: #f3b2ad;
+    border-radius: 50% 50% 60% 40%;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    top: 140px;
+    left: -200px;
+    width: 380px;
+    height: 520px;
+    background: #9fb28c;
+    border-radius: 50% 40% 60% 50%;
+    z-index: -1;
+}
+
+.background-bottom {
+    position: fixed;
+    bottom: -140px;
+    right: -220px;
+    width: 620px;
+    height: 380px;
+    background: #9fb28c;
+    border-radius: 50% 50% 0 0;
+    z-index: -1;
+}
+
+h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #5e9725;
+}
+
+h1::after {
+    content: "Simple notes. Fast and easy.";
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: #777;
+    margin-top: 6px;
+}
+
+
+form {
+    background: #ffffff;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    margin: 40px 0;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    display: flex;
+    gap: 12px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #9fb28c;
+}
+
+button {
+    background: #9fb28c;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: #5e9725;;
+}
+
+h2 {
+    width: 100%;
+    max-width: 500px;
+    font-size: 20px;
+    margin: 20px 0 18px;
+    color: #333;
+}
+
+ul {
+    list-style: none;
+    width: 100%;
+    max-width: 500px;
+}
+
+li {
+    background: #ffffff;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    border-left: 3px solid rgba(42, 181, 47, 0.6);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    background: #f3b2ad;
+}
+
+li a {
+    text-decoration: none;
+    opacity: 0.3;
+    font-size: 0;
+    transition: opacity 0.2s ease;
+}
+
+li a::before {
+    content: "🗑";
+    font-size: 16px;
+}
+
+li:hover a {
+    opacity: 1;
+}
